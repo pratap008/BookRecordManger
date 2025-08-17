@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book List</title>
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Book List</title>
+<style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #fdfdfd;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #0044cc; /* Blue */
+            margin-bottom: 30px;
+        }
+
+        form {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        input[type="text"] {
+            padding: 8px 12px;
+            width: 250px;
+            border: 2px solid #0044cc;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        button {
+            padding: 8px 14px;
+            border: none;
+            border-radius: 5px;
+            background: #0044cc; /* Blue */
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #003399;
+        }
+
+        a.clear-link {
+            margin-left: 10px;
+            background: #ffcc00; /* Yellow */
+            color: #000;
+            padding: 6px 12px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        a.clear-link:hover {
+            background: #e6b800;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            max-width: 700px;
+            margin: auto;
+        }
+
+        li {
+            background: #f0f8ff;
+            margin-bottom: 20px;
+            padding: 15px 20px;
+            border-radius: 8px;
+            border-left: 5px solid #0044cc;
+        }
+
+        li strong {
+            color: #0044cc;
+        }
+
+        li a {
+            margin-right: 10px;
+            color: #0044cc;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        li a:hover {
+            text-decoration: underline;
+        }
+
+        .no-books {
+            text-align: center;
+            color: #777;
+            font-size: 1.2em;
+            margin-top: 30px;
+        }
+
+       .pagebtns.add-book {
+    background: #ffcc00; /* Yellow */
+    color: #000;
+}
+
+       .pagebtns.add-book:hover {
+        background: #e6b800;
+}
+
+
+       .pagebtns {
+    margin: 5px;
+    padding: 10px 16px;
+    background: #0044cc; /* Blue */
+    color: white;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    display: inline-block;
+    transition: background 0.3s ease;
+}
+
+.pagebtns:hover {
+    background: #003399;
+}
+
+    </style>
+</head>
+<body>
+    <h1>Book List</h1>
+    <form action="{% url 'book_list' %}" method="get">
+        <input type="text" name="q" placeholder="Search books...." value="{{ q|default:''}}">
+        <button type="submit">Search</button>
+        {% if q %}
+            <a class="pagebtns" href = "{% url 'book_list' %}">Clear</a>
+        {% endif %}
+    </form>
+    {% if q %}
+        <p>showing: {{result_count}}</p>
+    {% endif %}
+    <ul>
+        {% for b in page_obj %}
+        <li>
+            <strong>{{ b.title }}</strong> by <em>{{ b.author }}</em><br><br>
+            {{ b.description }} <br><br>
+            <small>Published on: {{ b.published_date }}</small>
+            <a href="{% url 'book_update' b.pk %}">Edit</a>
+            <a href="{% url 'book_delete' b.pk %}">Delete</a>
+        </li>
+        {% empty %}
+        <li class="no-books">No books available.</li>
+        {% endfor %}
+    </ul>
+
+    <!-- Link to Add Book form -->
+    <div style="text-align: center;">
+        <a class="pagebtns add-book" href="{% url 'book_create' %}">Add Book</a>
+    </div>
+    <hr>
+    <div>
+        {% if page_obj.has_previous %}
+            <a class="pagebtns" href = "?q={{ q }}&pages=1">First</a>
+            <a class="pagebtns" href = "?q={{ q }}&pages={{ page_obj.previous_page_number }}">Prev</a>
+        {% endif %}
+        <span>Page {{page_obj.number}} of {{ page_obj.paginator.num_pages }}</span>
+        {% if page_obj.has_next %}
+            <a class="pagebtns" href="?q={{ q }}&pages={{ page_obj.next_page_number }}">Next</a>
+            <a class="pagebtns" href="?q={{ q }}&pages={{ page_obj.paginator.num_pages }}">Last</a>
+        {% endif %}
+    </div>
+</body>
+</html>
