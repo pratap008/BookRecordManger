@@ -1,0 +1,32 @@
+# Python cache and compiled files
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Django local database
+db.sqlite3
+
+# Django media files
+media/
+
+# Environment variables
+.env
+
+# Virtual environment folders
+venv/
+.venv/
+env/
+
+# Django static files (collected)
+staticfiles/
+
+# IDE / Editor folders
+.vscode/
+.idea/
+
+# OS-generated files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
